@@ -1,0 +1,65 @@
+<div class="container">
+    <form id="chipsProductForm" aria-label="Formulario de subida de producto con chips">
+        <div class="grid">
+            <div class="field">
+                <label for="name">Nombre del producto</label>
+                <input type="text" id="name" name="name" required [(ngModel)]="productSave.name"/>
+            </div>
+            <div class="field">
+                <label for="description">Descripción</label>
+                <textarea id="description" name="description" rows="4" required
+                    [(ngModel)]="productSave.description" ></textarea>
+            </div>
+            <div class="field">
+                <label for="price_buy">Precio de compra</label>
+                <input type="number" id="price_buy" name="price_buy" min="0" step="1" 
+                    [(ngModel)]="productSave.price_buy" required />
+            </div>
+            <div class="field">
+                <label for="sale_price_min">Precio mínimo de venta</label>
+                <input type="number" id="sale_price_min" name="sale_price_min" min="0" 
+                    step="1" [(ngModel)]="productSave.sale_price_min" required />
+            </div>
+            <div class="field">
+                <label for="sale_price">Precio de venta</label>
+                <input type="number" id="sale_price" name="sale_price" min="0" step="1" 
+                    [(ngModel)]="productSave.sale_price" required />
+            </div>
+            <div class="field">
+                <label for="stock">Stock</label>
+                <input type="number" id="stock" name="stock" min="0" step="1" 
+                    [(ngModel)]="productSave.stock" required />
+            </div>
+            <div class="field">
+                <label for="sales">Ventas</label>
+                <input type="number" id="sales" name="sales" min="0" step="1" 
+                    [(ngModel)]="productSave.sales" required />
+            </div>
+            <div class="field">
+                <label>Categorías</label>
+                <div id="categoriesContainer" class="chips" role="list" aria-label="Categorías seleccionadas">
+                    @for (cat of categories; track cat) {
+                        <span class="chip" (click)="removeCat(cat)">{{cat}} <b>×</b> </span>
+                    }
+                </div>
+                <div class="chip-input" aria-label="Nueva categoría">
+                    <input id="newCat" type="text" (keydown.enter)="addCat(); $event.preventDefault()"
+                    name="newCat" [(ngModel)]="newCat" placeholder="Añadir categoría y pulsar Enter" />
+                </div>
+            </div>
+            <div class="field">
+                <label for="image">Imagen</label>
+                <input type="file" id="image" name="image" #imageInput
+                    (change)="onFileSelected($event)" accept="image/*" required />
+                <div class="image-preview"
+    [style.background-image]="imagePreview ? 'url(' + imagePreview + ')' : 'none'" id="imagePreview">
+                    <span>Sin imagen</span>
+                </div>
+            </div>
+            <div class="field full">
+                <button type="submit" (click)="submit()"  class="btn">Subir producto</button>
+            </div>
+        </div>
+    </form>
+    <div id="status" aria-live="polite" class="status"></div>
+</div>

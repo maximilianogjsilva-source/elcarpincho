@@ -1,0 +1,14 @@
+<section class="contenedor">
+
+    @for (product of products; track product) {
+
+    <article class="card-contenedor">
+        <img src="{{product.image_url}}" alt="Img Not Found">
+        <h5>{{product.name}}</h5>
+        <p>{{product.sale_price | currency:'USD'}}</p>
+        <button class="kart-btn" [routerLink]="['/item']" [queryParams]="{id:product.id}" (click)="add(product)"><i
+                class="bi bi-bag"></i></button>
+    </article>
+
+    }
+</section>

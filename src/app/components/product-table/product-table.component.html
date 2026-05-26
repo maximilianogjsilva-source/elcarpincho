@@ -1,0 +1,30 @@
+<div class="container contenedoor">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th scope="col"># ID:</th>
+                <th scope="col">Title: </th>
+                <th scope="col">SrcImg: </th>
+                <th scope="col">Description: </th>
+                <th scope="col">Price: </th>
+                <th scope="col"><i class="bi bi-database-gear"></i></th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (product of listProducts; track product) {
+            <tr>
+                <th scope="row">{{product.id}}</th>
+                <td>{{product.title}}</td>
+                <td>{{product.srcImg}}</td>
+                <td>{{product.description}}</td>
+                <td>{{product.price}}</td>
+                <td>
+                    <button class="btn btn-sm btn-primary" [routerLink]="['/admi-db']"
+                        [queryParams]="{id: product.id}"><i class="bi bi-gear-fill"></i></button>
+                    <button class="btn btn-sm btn-danger"><i class="bi bi-file-earmark-x"></i></button>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

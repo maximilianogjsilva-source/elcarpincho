@@ -1,0 +1,6 @@
+<div class="contenedoor">
+    <h2>LISTA DE LAS COMPRAS</h2>
+    @for (product of listProducts; track product) {
+    <p><b>{{product.name}}:</b> {{product.description}} {{product.sale_price | currency:'USD'}}</p>
+    }
+</div>

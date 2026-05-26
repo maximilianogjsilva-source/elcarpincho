@@ -1,0 +1,128 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+    --bg: #f7f5f2;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --primary: #2c7be5;
+    --border: #e5e7eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.site-header {
+    padding: 1rem;
+    text-align: center;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+.field label {
+    font-weight: 600;
+    margin-bottom: .25rem;
+    font-size: 0.95rem;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field select,
+.field textarea {
+    padding: .6rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1rem;
+    background: #fff;
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.image-preview {
+    margin-top: .5rem;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed #bbb;
+    background-size: cover;
+    background-position: center;
+    color: #888;
+    font-size: .9rem;
+    text-align: center;
+    padding: .25rem;
+}
+
+.btn {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: .75rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn:hover {
+    filter: brightness(0.95);
+}
+
+.status {
+    margin-top: 1rem;
+    font-weight: 600;
+}
+
+.wide {
+    grid-column: span 2;
+}
+
+.full {
+    grid-column: span 2;
+}
+
+@media (max-width: 800px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wide,
+    .full {
+        grid-column: span 1;
+    }
+}
+
+a.whatsap {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+}

@@ -1,0 +1,63 @@
+<div class="container">
+    <div class="mb-3 row">
+        <label for="idProduct" class="col-sm-2 col-form-label">IDProduct: </label>
+        <div class="col-sm-10">
+            <input type="number" class="form-control" id="idProduct" name="idProduct" 
+                placeholder="234" [(ngModel)]="product.id" 
+                [defaultValue]="product.id"/>
+        </div>
+    </div>
+    <div class="mb-3 row">
+        <label for="title" class="col-sm-2 col-form-label">Title: </label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" id="title" name="title" 
+                placeholder="Title" [(ngModel)]="product.title"
+                [defaultValue]="product.title"/>
+        </div>
+    </div>
+    <div class="mb-3 row">
+        <label for="srcImg" class="col-sm-2 col-form-label">SrcImg: </label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" id="srcImg" name="srcImg" 
+                placeholder="url/src-img.jpg" [(ngModel)]="product.srcImg"
+                [defaultValue]="product.srcImg" />
+        </div>
+    </div>
+    <div class="mb-3 row">
+        <label for="description" class="col-sm-2 col-form-label">Description: </label>
+        <div class="col-sm-10">
+            <input type="text" class="form-control" id="description" name="description" 
+                placeholder="Product description" [(ngModel)]="product.description"
+                [defaultValue]="product.description" />
+        </div>
+    </div>
+    <div class="mb-3 row">
+        <label for="price" class="col-sm-2 col-form-label">Price: </label>
+        <div class="col-sm-10">
+            <input type="number" class="form-control" id="price" name="price"
+                placeholder="$50,000.00" [(ngModel)]="product.price"
+                [defaultValue]="product.price" />
+        </div>
+    </div>
+    <div class="mb-3 row">
+        <div class="col-2">
+            <button class="btn btn-warning" (click)="show()"><i class="bi bi-search"></i></button>
+        </div>
+        <div class="col-2">
+            <button class="btn btn-success" (click)="add()"><i class="bi bi-cloud-arrow-up"></i></button>
+        </div>
+        <div class="col-2">
+            <button class="btn btn-primary" (click)="modify()"><i class="bi bi-clipboard2"></i></button>
+        </div>
+        <div class="col-2">
+            <button class="btn btn-danger" (click)="delete()"><i class="bi bi-backspace"></i></button>
+        </div>
+    </div>
+</div>
+<div class="container-fluid justify-content-center">
+    <h1>{{product.id}}</h1>
+    <h1>{{product.title}}</h1>
+    <h1>{{product.srcImg}}</h1>
+    <h1>{{product.description}}</h1>
+    <h1>{{product.price}}</h1>
+</div>

@@ -1,0 +1,35 @@
+.banner {
+    display: flex;
+    position: relative;
+    justify-content: center;
+}
+
+.slider {
+    width: 95%;
+}
+
+.slider img {
+    width: 100%;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.slider img:not(img:first-child) {
+    display: none;
+}
+
+.arrows {
+    display: flex;
+    position: absolute;
+    width: 96%;
+    top: 50%;
+    justify-content: space-between;
+}
+
+.arrows button {
+    background-color: rgb(73, 74, 77);
+    color: #eee;
+    border: none;
+    border-radius: 50%;
+    font-weight: bold;
+}
